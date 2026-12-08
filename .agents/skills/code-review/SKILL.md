@@ -4,7 +4,7 @@ title: "Code Review and PR Workflow"
 description: "Review AI-assisted code changes and create compliant pull requests with proper attribution"
 status: canonical
 tier: 2
-last_updated: "2026-06-01"
+last_updated: "2026-12-08"
 load_priority: on-demand
 audience: ["developers", "agents"]
 triggers: ["code review", "pull request", "PR", "review code", "merge", "attribution"]
@@ -28,10 +28,19 @@ Review AI-assisted code changes and create compliant pull requests.
 - When reviewing code that an AI agent generated or modified
 - When a user asks "review this code" or "create a PR"
 - After completing a feature or bug fix, before merge
+- When reviewing automated dependency updates from Dependabot or Renovate
 
 ## Step 1: Pre-PR Checks
 
 Run automated checks before creating the PR. Fix all failures before proceeding.
+
+For automated dependency updates, first load **Automated Dependency Update
+Reviews** in `docs/CODING_PRACTICES.md` Section 5.2.1 (playbook-source; resolve via
+`AGENTS.md` Section 13.1a when needed). Use its consolidation and separation
+criteria, then verify the combined candidate's committed locks rather than
+relying on individually green bot PRs. Include the candidate SHA, superseded PR
+links, and actual locked-environment results in the review handoff; retain the
+human approval requirements in Step 6.
 
 ### 1.1 Linter, Formatter, and Tests
 

@@ -3,7 +3,7 @@ title: "Secure Coding Practices for AI-Assisted Federal Development"
 description: "Secure coding standards for AI-assisted development — input validation, secrets management, dependency security, architecture discipline, change safety, SOLID principles, OWASP/SSDF alignment"
 status: canonical
 tier: 1
-last_updated: "2026-10-02"
+last_updated: "2026-12-08"
 nist_controls: ["SA-8", "SA-11", "SA-15", "SA-17", "SI-2", "SI-4", "SI-7", "SI-10", "SI-11", "SI-15", "SC-3", "SC-13", "SC-28", "CP-10", "CA-7", "CM-2", "CM-3", "IA-2", "IA-5", "AC-3", "AU-2", "SR-3"]
 frameworks: ["NIST SP 800-53 Rev 5.2", "NIST SP 800-218A", "OWASP Top 10 LLM 2025", "OWASP Top 10 Agentic 2026", "CISA Secure by Design"]
 audience: "developers"
@@ -232,6 +232,42 @@ Before adding any dependency, verify:
 - MUST update dependencies on a regular schedule (at minimum monthly for security patches)
 - SHOULD generate SBOM (Software Bill of Materials) in SPDX or CycloneDX format
 - SHOULD verify package signatures and checksums when available
+
+#### 5.2.1 Automated Dependency Update Reviews
+
+Automated dependency checkers such as **Dependabot** and **Renovate** identify
+updates, but individually passing bot PRs do not prove that the combined changes
+work together. A single reviewed candidate can reduce repeated reviews and expose
+manifest, lockfile, and shared-tool pin conflicts before merge.
+
+- SHOULD consolidate compatible automated dependency updates into a superseding
+  PR **within each repository**, starting from current `main` or its designated
+  integration branch. Do not combine repositories into one approval or release.
+- SHOULD group by risk and ownership; language dependencies and CI actions MAY
+  remain separate when that makes review clearer. Keep breaking, major-version,
+  or high-risk updates separate unless their combined scope is explicitly
+  justified and approved. Do not delay an urgent security fix for routine batching.
+- MUST review upstream changes, compatibility, licenses, and transitive changes;
+  retain exact dependency versions, artifact hashes, and full-SHA CI action pins.
+- MUST synchronize manifests, lockfiles, and duplicated tool pins (including
+  pre-commit hooks) in the same candidate. Preserve unrelated versions unless
+  their changes are necessary and explained.
+- MUST verify lock freshness, install using the committed locks without implicit
+  upgrades, confirm installed versions and dependency compatibility, and run the
+  full applicable tests, linters, builds, and vulnerability audits against the
+  **combined head**. Green CI that resolves dependencies independently of the
+  lock is not evidence that the locked environment works.
+- MUST record the candidate commit, included updates, superseded PR links,
+  observed verification results, limitations, and rollback in the PR. Obtain
+  human review and satisfy required checks; bot or AI approval does not replace
+  the required human approval. Re-run verification when the candidate changes.
+- SHOULD close superseded bot PRs **after the replacement merges**, linking each
+  closure to the replacement. Keep deferred updates tracked with their blockers
+  and pickup conditions; do not discard an update merely because it was unbundled.
+
+Grouping in Dependabot or Renovate configuration MAY automate the batching, but
+this guidance does not authorize configuration changes, dependency installation,
+approval, or merging beyond the project's existing permission and review gates.
 
 ### 5.3 Container Image Security
 
