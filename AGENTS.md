@@ -6,7 +6,7 @@ tier: 1
 contract:
   role: universal
   version: "1.0.0"
-last_updated: "2026-10-02"
+last_updated: "2026-12-08"
 nist_controls: ["AC-2", "AC-3", "AC-4", "AC-6", "AC-12", "AC-17", "AU-2", "AU-3", "AU-6", "AU-12", "CA-2", "CA-7", "CM-2", "CM-3", "CM-5", "CM-6", "CM-7", "CM-8", "CM-10", "IA-2", "IA-8", "IR-4", "IR-6", "MP-4", "MP-6", "PL-4", "RA-5", "SA-4", "SA-5", "SA-8", "SA-11", "SA-15", "SA-17", "SC-7", "SC-8", "SC-13", "SC-18", "SC-23", "SC-28", "SI-2", "SI-3", "SI-7", "SI-10", "SI-12", "SI-17", "SR-3", "SR-11"]
 frameworks: ["NIST SP 800-53 Rev 5.2", "NIST AI RMF 1.0", "NIST AI 600-1", "NCCoE Agent Identity", "OWASP Top 10 LLM 2025", "OWASP Top 10 Agentic 2026"]
 audience: "all"
@@ -252,6 +252,9 @@ The agent MUST:
 - Prefer dependencies with active maintenance and security track records
 - Minimize the number of dependencies — use standard library equivalents when available
 - Not auto-accept a dependency's or tool's license terms on the organization's behalf; surface the license and its federal-use compatibility for human approval before proceeding
+- When reviewing automated dependency updates (e.g., Dependabot or Renovate),
+  follow [Automated Dependency Update Reviews](docs/CODING_PRACTICES.md#521-automated-dependency-update-reviews)
+  for consolidation, locked-environment verification, and human review gates.
 
 The agent SHOULD:
 - Generate or update the Software Bill of Materials (SBOM) when dependencies change
