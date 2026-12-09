@@ -7,10 +7,10 @@
 # before making changes that span multiple documents.
 #
 # Schema version: 1.0
-# Last generated: 2026-11-19
+# Last generated: 2026-12-05
 
 schema_version: "1.0"
-generated: "2026-11-19"
+generated: "2026-12-05"
 repo: "GSA-TTS/agentic-coding-playbook"
 scope: "FIPS Moderate | Single-agent | Internal enterprise"
 
@@ -38,7 +38,7 @@ documents:
     status: canonical
     tier: 1
     load_priority: always
-    last_updated: "2026-10-02"
+    last_updated: "2026-12-04"
     audience: all
     nist_controls_count: 47
     review_cycle: quarterly
@@ -107,7 +107,7 @@ documents:
     status: canonical
     tier: 1
     load_priority: task-context
-    last_updated: "2026-06-12"
+    last_updated: "2026-12-04"
     audience: isso
     nist_controls_count: 35
     review_cycle: quarterly
