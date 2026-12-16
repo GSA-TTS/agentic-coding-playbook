@@ -31,23 +31,23 @@ review_cycle: "quarterly"
 > [`INDEX.yaml`](INDEX.yaml) and the neutral inventory in
 > [`docs/README.md`](docs/README.md).
 
-## Tier 1 — Always Load (~17,926 words)
+## Tier 1 — Always Load (~18,483 words)
 
 These define the behavioral contract. Load for **every task**.
 
 | Document | Words | What It Covers |
 |----------|-------|----------------|
-| `AGENTS.md` | 7,641 | Agent rules: permissions, prohibitions, data handling, identity, meta-constraints |
+| `AGENTS.md` | 8,198 | Agent rules: permissions, prohibitions, data handling, identity, meta-constraints |
 | `PLAYBOOK.md` | 1,315 | Step-by-step guide: project setup → deployment (9 phases, 12 skills) |
 | `docs/CODING_PRACTICES.md` | 7,227 | Secure coding: input validation, secrets, dependencies, architecture, TDD, SOLID |
 | `docs/CODING_STANDARDS_COMPACT.md` | 452 | **Code generation shortcut** — load INSTEAD of full CODING_PRACTICES.md for routine code tasks |
 | `docs/AGENT-INSTRUCTIONS.md` | 1,291 | Repo-specific tooling reference: canonical paths, validation commands, context budgets |
 
-## Tier 2 — Load When Task Matches (~12,840 words)
+## Tier 2 — Load When Task Matches (~12,910 words)
 
 | Document | Words | Load When Task Involves |
 |----------|-------|------------------------|
-| `docs/SECURITY-CONTROLS.md` | 7,184 | Security controls, ATO, FedRAMP, compliance assessment, ISSO review |
+| `docs/SECURITY-CONTROLS.md` | 7,254 | Security controls, ATO, FedRAMP, compliance assessment, ISSO review |
 | `docs/AGENT-IDENTITY.md` | 5,656 | Authentication, authorization, OAuth, RBAC, delegation, identity management |
 
 ## Tier 3 — Load On Demand (~10,774 words)
